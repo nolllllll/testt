@@ -3,7 +3,7 @@ const canvas = document.getElementById("bouquet");
 const ctx = canvas.getContext("2d");
 
 // Original settings
-const FPS = 60;
+const FPS = 24;
 const SPIN_SPEED = 0.6;
 const TILT = 0.30;
 const CAM_DIST = 4.0;
