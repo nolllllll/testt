@@ -49,6 +49,7 @@ canvas {
   display: block;
   width: 100%;
   height: min(110vw, 600px);
+  max-width: 100%;
 }
 
 .message {

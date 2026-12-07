@@ -7,8 +7,8 @@ const FPS = 24;
 const SPIN_SPEED = 0.6;
 const TILT = 0.30;
 const CAM_DIST = 4.0;
-const MESSAGE = "tua tua tua";
-const NUM_HEARTS = 0;
+const MESSAGE = "tua bau jarang mandi";
+const NUM_HEARTS = 12;
 const PIVOT_Y = 0.2;
 
 const WHITE = [255, 254, 253, 231];
@@ -317,7 +317,7 @@ function buildScene() {
   // Sparkles
   const sparkles = [];
 
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 50; i++) {
     const a = rnd() * Math.PI * 2;
     const rr = 0.75 + rnd() * 0.20;
 
@@ -433,12 +433,14 @@ function render(t) {
 
   // Hearts
   for (const h of hearts) {
-    const col = Math.floor(
-      (h[0] + 0.015 * Math.sin(t * 1.2 + h[3])) * cols
-    ) % cols;
+  const x = h[0] + 0.025 * Math.sin(t * 0.8 + h[3]);
+  const y = (h[1] - t * 0.035 + 1) % 1;
 
-    plot(col, Math.floor(h[1] * viewRows), -50, "♥", h[4]);
-  }
+  const col = Math.floor(x * cols);
+  const row = Math.floor(y * viewRows);
+
+  plot(col, row, -50, "♥", h[4]);
+}
 
   // Main 3D point cloud
   for (const p of pts) {
@@ -614,21 +616,22 @@ function render(t) {
 
 function resize() {
   const rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1,2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   width = rect.width;
   height = rect.height;
 
-  canvas.width = Math.floor(width*dpr);
-  canvas.height = Math.floor(height*dpr);
+  canvas.width = Math.floor(width * dpr);
+  canvas.height = Math.floor(height * dpr);
 
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  // Character grid dimensions
-  cellW = 9;
-  cellH = 16;
-  cols = Math.max(20,Math.floor(width/cellW));
-  rows = Math.max(12,Math.floor(height/cellH));
+  // Responsive character sizing
+  cellW = width < 500 ? 6 : 9;
+  cellH = width < 500 ? 11 : 16;
+
+  cols = Math.max(20, Math.floor(width / cellW));
+  rows = Math.max(12, Math.floor(height / cellH));
 }
 
 function animate(now) {
@@ -641,6 +644,13 @@ function animate(now) {
 }
 
 scene = buildScene();
+hearts = Array.from({ length: NUM_HEARTS }, () => [
+  Math.random(),
+  Math.random(),
+  0,
+  Math.random() * Math.PI * 2,
+  HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)]
+]);
 resize();
 
 window.addEventListener("resize",resize);
